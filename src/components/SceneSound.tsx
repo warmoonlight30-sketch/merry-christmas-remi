@@ -60,7 +60,7 @@ export default function SceneSound() {
   }
 
   return (
-    <button
+    <button data-scene-control="music"
       type="button"
       className="scene-sound"
       onClick={() => void toggle()}
