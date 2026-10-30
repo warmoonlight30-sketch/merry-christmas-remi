@@ -1,0 +1,533 @@
+.hanabi {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 70% 30%, #26364c66, transparent 55%),
+    linear-gradient(#050a15, #111e30 75%, #080f1b);
+  color: #f3e9d8;
+}
+.stars {
+  position: absolute;
+  inset: 0;
+  opacity: .45;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, white 90%, transparent),
+    radial-gradient(1px 1px at 28% 36%, white 90%, transparent),
+    radial-gradient(1px 1px at 43% 12%, white 90%, transparent),
+    radial-gradient(1px 1px at 56% 25%, white 90%, transparent),
+    radial-gradient(1px 1px at 72% 9%, white 90%, transparent),
+    radial-gradient(1px 1px at 91% 38%, white 90%, transparent);
+}
+.moon {
+  position: absolute;
+  top: 16%;
+  right: 22%;
+  width: 65px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #efe0ba;
+  box-shadow: 0 0 45px #efe0ba15;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fireworks-layer { position: absolute; inset: 0; z-index: 2; }
+.fireworks-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+.header, .message, .japanese, .footer {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+.header {
+  top: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand { font-family: Georgia, serif; font-size: 21px; letter-spacing: 5px; }
+.brand span { margin-left: 12px; font-size: 12px; }
+.edition, .eyebrow, .instruction {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #c6b592;
+}
+.message { top: 29%; left: 8%; }
+.message h1 {
+  margin: 22px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5.4vw, 82px);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+.message p { font-size: 13px; line-height: 1.8; color: #b2bdcd; }
+.japanese {
+  top: 25%;
+  right: 6%;
+  writing-mode: vertical-rl;
+  font-family: serif;
+  font-size: 18px;
+  letter-spacing: 9px;
+  color: #d6c9b1;
+}
+.footer {
+  bottom: 30px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.footer button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  border: 1px solid #c6b59255;
+  border-radius: 30px;
+  background: #0a1423cc;
+  color: #e8dcc5;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.footer button:hover { background: #253349; }
+.footer button:focus-visible { outline: 2px solid #ffe1a3; outline-offset: 4px; }
+.indicator { width: 6px; height: 6px; border-radius: 50%; background: #667082; }
+.indicator.active { background: #ffd491; box-shadow: 0 0 9px #ffd49188; }
+.render-error {
+  position: absolute;
+  bottom: 100px;
+  left: 8%;
+  right: 8%;
+  color: #ffd7bb;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .header { top: 25px; }
+  .brand { font-size: 17px; letter-spacing: 3px; }
+  .brand span { font-size: 10px; margin-left: 5px; }
+  .edition { font-size: 8px; letter-spacing: 1px; }
+  .message { top: 23%; left: 7%; }
+  .message h1 { font-size: 43px; }
+  .eyebrow { font-size: 8px; letter-spacing: 2px; }
+  .message p { max-width: 210px; font-size: 12px; }
+  .japanese { right: 6%; top: 24%; font-size: 13px; letter-spacing: 7px; }
+  .moon { top: 12%; right: 20%; width: 45px; }
+  .footer { bottom: 25px; }
+  .instruction { font-size: 8px; letter-spacing: 1px; }
+  .footer button { padding: 12px; font-size: 10px; }
+}
+
+/* SAKURA_SCENERY */
+.hanabi {
+  background: #030713;
+}
+
+.sakura-background,
+.sakura-light,
+.sakura-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sakura-background,
+.sakura-light {
+  background-image: url('/sakura-night.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.sakura-background {
+  z-index: 0;
+  filter: brightness(.36) saturate(.75);
+}
+
+.sakura-light {
+  z-index: 1;
+  opacity: 0;
+  filter: brightness(1.12) saturate(1.1);
+}
+
+.sakura-tint {
+  z-index: 1;
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.landscape,
+.moon,
+.stars {
+  display: none;
+}
+
+.fireworks-layer {
+  z-index: 2;
+}
+
+.header,
+.message,
+.japanese,
+.footer {
+  z-index: 3;
+}
+
+.message {
+  text-shadow:
+    0 2px 18px #000,
+    0 1px 4px #000;
+}
+
+.message p,
+.eyebrow,
+.instruction,
+.edition {
+  color: #eee0cf;
+  text-shadow: 0 2px 8px #000;
+}
+
+@media (max-width: 600px) {
+  .sakura-background,
+  .sakura-light {
+    background-position: 50% center;
+  }
+
+  .message {
+    top: auto;
+    bottom: 15%;
+  }
+
+  .message h1 {
+    font-size: 38px;
+  }
+}
+
+
+
+
+
+/* LANTERNS_START */
+.lantern-field {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.photo-lantern {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  opacity: 0;
+  animation: photo-lantern-rise var(--duration) linear var(--delay) infinite;
+}
+
+.photo-lantern-sway {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 85%;
+  animation: photo-lantern-sway var(--sway) ease-in-out infinite alternate;
+}
+
+.photo-lantern-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scaleX(var(--mirror));
+  user-select: none;
+}
+
+.photo-lantern-glow {
+  position: absolute;
+  inset: -20% -40%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    rgba(255, 171, 49, .12),
+    transparent 65%
+  );
+}
+
+@keyframes photo-lantern-rise {
+  0% {
+    transform: translate3d(0, 110svh, 0) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--strength);
+  }
+  78% {
+    opacity: var(--strength);
+  }
+  100% {
+    transform: translate3d(var(--drift), -25svh, 0) scale(.55);
+    opacity: 0;
+  }
+}
+
+@keyframes photo-lantern-sway {
+  from {
+    transform: translateX(-4px) rotate(calc(var(--tilt) - 3deg));
+  }
+  to {
+    transform: translateX(4px) rotate(calc(var(--tilt) + 3deg));
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-lantern:nth-child(4n) {
+    display: none;
+  }
+
+  .photo-lantern.foreground {
+    width: calc(var(--size) * .75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-lantern {
+    animation: none;
+    top: 15%;
+    opacity: var(--strength);
+    transform: scale(.65);
+  }
+
+  .photo-lantern:nth-child(2n) { top: 40%; }
+  .photo-lantern:nth-child(3n) { top: 65%; }
+
+  .photo-lantern-sway {
+    animation: none;
+  }
+}
+/* LANTERNS_END */
+
+/* HAKU_CHARACTER_START */
+.haku-character {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(240px, 27vw, 32svh);
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.haku-gift-animation {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.haku-ground-shadow {
+  position: absolute;
+  z-index: 0;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, .65),
+    rgba(0, 0, 0, .25) 45%,
+    transparent 72%
+  );
+  transform: scaleX(1.2);
+}
+
+@media (max-width: 600px) {
+  .haku-character {
+    width: min(45vw, 200px, 29svh);
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .haku-character {
+    width: min(150px, 35svh);
+    bottom: 6px;
+  }
+}
+/* HAKU_CHARACTER_END */
+/* HAKU_CROP_START */
+.haku-character {
+  overflow: hidden;
+}
+
+.haku-gift-animation {
+  clip-path: inset(0 0 13% 0);
+  margin-bottom: -17.333%;
+}
+
+.haku-ground-shadow {
+  display: none;
+}
+/* HAKU_CROP_END */
+/* HAKU_BOTTOM_START */
+.hanabi .haku-character {
+  bottom: 0;
+}
+/* HAKU_BOTTOM_END */
+
+
+
+/* HAKU_SPEECH_START */
+.hanabi .haku-character {
+  overflow: visible;
+}
+
+.hanabi .haku-speech {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 258px;
+  max-width: calc(100vw - 36px);
+  padding: 16px 20px 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #d5b780;
+  border-radius: 21px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(233, 185, 194, .25),
+      transparent 58%
+    ),
+    linear-gradient(145deg, #fffdf6, #f5eddf);
+
+  color: #3b3035;
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, .45),
+    0 5px 20px rgba(4, 8, 17, .35);
+  text-align: center;
+}
+
+.hanabi .haku-speech::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  background: #f5eddf;
+  border: 0;
+  border-right: 1px solid #d5b780;
+  border-bottom: 1px solid #d5b780;
+  border-radius: 0 0 3px 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.hanabi .haku-speech::after {
+  content: '✿';
+  position: absolute;
+  top: 10px;
+  right: 13px;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  line-height: 1;
+  color: #c78798;
+  opacity: .55;
+  transform: rotate(15deg);
+}
+
+.hanabi .haku-speech-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  color: #997345;
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hanabi .haku-speech-name::before,
+.hanabi .haku-speech-name::after {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: #cbb48c;
+  opacity: .7;
+}
+
+.hanabi .haku-speech p {
+  position: relative;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: .1px;
+  text-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .hanabi .haku-speech {
+    width: 228px;
+    bottom: calc(100% + 2px);
+    padding: 13px 17px 15px;
+    border-radius: 18px;
+  }
+
+  .hanabi .haku-speech p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .hanabi .haku-speech-name {
+    font-size: 9px;
+    margin-bottom: 6px;
+  }
+
+  .hanabi .haku-speech::after {
+    font-size: 17px;
+    top: 9px;
+    right: 10px;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hanabi .haku-speech {
+    width: 210px;
+    padding: 10px 15px 12px;
+  }
+
+  .hanabi .haku-speech p {
+    font-size: 12px;
+  }
+
+  .hanabi .haku-speech-name {
+    margin-bottom: 4px;
+  }
+}
+/* HAKU_SPEECH_END */
