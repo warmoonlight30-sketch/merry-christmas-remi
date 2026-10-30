@@ -150,7 +150,7 @@
 
 .sakura-background,
 .sakura-light {
-  background-image: url('/sakura-night.png');
+  background-image: url('/sakura-desktop-optimized.webp');
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -531,3 +531,11 @@
   }
 }
 /* HAKU_SPEECH_END */
+/* MOBILE_IMAGE_OPTIMIZATION_START */
+@media (max-width: 600px) and (orientation: portrait) {
+  .sakura-background,
+  .sakura-light {
+    background-image: url('/sakura-mobile-optimized.webp');
+  }
+}
+/* MOBILE_IMAGE_OPTIMIZATION_END */

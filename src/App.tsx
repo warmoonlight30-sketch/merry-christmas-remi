@@ -20,7 +20,7 @@ export default function App() {
         <div className="haku-ground-shadow" aria-hidden="true" />
         <img
           className="haku-gift-animation"
-          src="/haku-gift.webp"
+          src="/haku-gift-optimized.webp"
           alt="Haku wearing a yukata and offering a gift"
           draggable={false}
         />

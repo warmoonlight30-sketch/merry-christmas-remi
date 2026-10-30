@@ -50,7 +50,7 @@ export default function Lanterns() {
             <div className="photo-lantern-sway">
               <div className="photo-lantern-glow" />
               <img
-                src="/paper-lantern.png"
+                src="/paper-lantern-optimized.webp"
                 alt=""
                 draggable={false}
                 decoding="async"
