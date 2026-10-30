@@ -1,3 +1,4 @@
+import SceneSound from './components/SceneSound'
 import GiftExperience from './components/GiftExperience'
 import Lanterns from './components/Lanterns'
 import Fireworks from './components/Fireworks'
@@ -6,6 +7,7 @@ import './App.css'
 export default function App() {
   return (
     <main className="hanabi">
+      <SceneSound />
       <div className="sakura-background" aria-hidden="true" />
       <div className="sakura-light" aria-hidden="true" />
       <div className="sakura-tint" aria-hidden="true" />

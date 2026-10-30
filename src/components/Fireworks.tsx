@@ -156,6 +156,13 @@ export default function Fireworks({ auto }: { auto: boolean }) {
       }
 
       function explode(x: number, y: number, color: number, style: number) {
+        // HANABI_AUDIO_EVENT
+        window.dispatchEvent(
+          new CustomEvent('hanabi-explosion', {
+            detail: { x: x / app.screen.width },
+          }),
+        );
+
         // SAKURA_FLASH: illuminate the background at each explosion.
         const scene = host!.closest('.hanabi')
         const light = scene?.querySelector<HTMLElement>('.sakura-light')

@@ -1,0 +1,42 @@
+.scene-sound {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #d8bd854d;
+  border-radius: 30px;
+  background: #0b1527dc;
+  color: #f4dfb8;
+  font-family: "Yu Gothic", sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene-sound span {
+  font-size: 17px;
+}
+
+.scene-sound[aria-pressed="true"] {
+  border-color: #e3c78b99;
+  background: #1b2839e8;
+}
+
+.scene-sound:hover {
+  background: #27354b;
+}
+
+.scene-sound:focus-visible {
+  outline: 2px solid #f5d79c;
+  outline-offset: 4px;
+}
+
+.scene-sound:disabled {
+  opacity: .6;
+  cursor: wait;
+}
