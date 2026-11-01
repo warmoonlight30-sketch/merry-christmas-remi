@@ -5,10 +5,10 @@ import './FlowerGallery.css'
 const memories = [
   { file: 'remi-family-flower.png', title: 'れみさんへ', note: 'A garden of little memories' },
   { file: 'haku-flower.png', title: 'ハクからの花束', note: 'A quiet gift beneath the blossoms' },
-  { file: 'nori-flower.png', title: 'のりさんから', note: 'A bouquet offered with a smile' },
+  { file: 'nori-flower.png', title: '\u30CE\u30EA\u3055\u3093\u304B\u3089', note: 'A bouquet offered with a smile' },
   { file: 'mitchan-flower.png', title: 'みっちゃんから', note: 'A rose chosen just for you' },
   { file: 'makibao-flower.png', title: 'マキバオーから', note: 'A little friend, a big feeling' },
-  { file: 'leon-flower.png', title: 'レオンから', note: 'A flower offered with care' },
+  { file: 'leon-flower.png', title: '\u308C\u304A\u3093\u304B\u3089', note: 'A flower offered with care' },
   { file: 'puppy-flower.png', title: '\u611b\u72ac\u304b\u3089\u306e\u8d08\u308a\u3082\u306e', note: 'A rose from her little companion' },
 ]
 
