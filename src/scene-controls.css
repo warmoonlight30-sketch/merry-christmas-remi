@@ -108,3 +108,53 @@ button.flower-garden-launch:disabled {
   cursor: wait !important;
 }
 /* haku-premium-controls:end */
+/* MATCH ALL THREE SCENE CONTROLS */
+button[data-scene-control="music"],
+button.flower-garden-launch,
+button.remi-gallery-launch{
+  --scene-control-top:max(16px,calc(env(safe-area-inset-top) + 12px));
+  position:fixed!important;
+  right:max(16px,env(safe-area-inset-right))!important;
+  left:auto!important;
+  bottom:auto!important;
+  z-index:12!important;
+  box-sizing:border-box!important;
+  display:inline-grid!important;
+  grid-template-columns:18px minmax(0,1fr)!important;
+  justify-items:center!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:9px!important;
+  width:132px!important;
+  min-width:132px!important;
+  max-width:132px!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+  padding:0 14px!important;
+  border:1px solid rgba(209,186,139,.38)!important;
+  border-radius:999px!important;
+  background:linear-gradient(118deg,rgba(227,198,145,.08),transparent 58%),linear-gradient(180deg,#14232f,#0b151f)!important;
+  color:#eee2c7!important;
+  box-shadow:inset 0 1px 0 rgba(255,242,210,.09),0 6px 18px rgba(0,0,0,.24)!important;
+  font:500 11px/1 "Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif!important;
+  letter-spacing:.035em!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+}
+button[data-scene-control="music"]{top:var(--scene-control-top)!important}
+button.flower-garden-launch{top:calc(var(--scene-control-top) + 54px)!important}
+button.remi-gallery-launch{top:calc(var(--scene-control-top) + 108px)!important}
+button[data-scene-control="music"] svg,
+button.flower-garden-launch svg,
+button.remi-gallery-launch svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
+button[data-scene-control="music"]>span[aria-hidden="true"],
+button.flower-garden-launch>span[aria-hidden="true"],
+button.remi-gallery-launch>.remi-gallery-mark{display:grid!important;place-items:center!important;width:18px!important;height:18px!important;flex:0 0 18px!important;font-size:17px!important;line-height:1!important}
+button.remi-gallery-launch .remi-gallery-album-icon{width:17px!important;height:17px!important;color:#e0c58c!important}
+button.remi-gallery-launch .remi-gallery-count{display:none!important}
+@media(max-width:560px){
+  button[data-scene-control="music"],button.flower-garden-launch,button.remi-gallery-launch{right:max(12px,env(safe-area-inset-right))!important;width:132px!important;min-width:132px!important;max-width:132px!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+}

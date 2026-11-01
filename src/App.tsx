@@ -1,3 +1,4 @@
+import FlowerGallery from './components/gallery/FlowerGallery'
 import FlowerGarden from './components/FlowerGarden'
 import SceneSound from './components/SceneSound'
 import GiftExperience from './components/GiftExperience'
@@ -9,6 +10,7 @@ export default function App() {
   return (
     <main className="hanabi">
       <FlowerGarden />
+      <FlowerGallery />
       <SceneSound />
       <div className="sakura-background" aria-hidden="true" />
       <div className="sakura-light" aria-hidden="true" />

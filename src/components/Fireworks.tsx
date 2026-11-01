@@ -241,19 +241,14 @@ export default function Fireworks({ auto }: { auto: boolean }) {
               ]
             }
 
-            // Banana: two curved edges that meet at the tips.
-            const u = t / (Math.PI * 2)
-            const upper = u < 0.5
-            const progress = upper ? u * 2 : (1 - u) * 2
-            const sx = progress * 2 - 1
-            const sy =
-              (upper ? 0.38 : 1.05) * (1 - sx * sx) - 0.3
-
-            const angle = -0.5
-            return [
-              sx * Math.cos(angle) - sy * Math.sin(angle),
-              sx * Math.sin(angle) + sy * Math.cos(angle),
-            ]
+            // Rose fireworks: layered petal silhouette.
+            const petals = 6
+            const radius =
+              0.69 +
+              0.17 * Math.cos(petals * t - Math.PI / 2) +
+              0.025 * Math.cos(petals * 2 * t)
+            
+            return [Math.cos(t) * radius, -Math.sin(t) * radius]
           }
 
           const startIndex = stars.length
@@ -270,12 +265,26 @@ export default function Fireworks({ auto }: { auto: boolean }) {
               emitShapeStar(
                 sx * speed * ringScale,
                 sy * speed * ringScale,
-                ring === 0 ? shapeColor : 0xffefcf,
+                ring === 0 ? (kind === 2 ? 0xff3d64 : shapeColor) : (kind === 2 ? 0xffffd8 : 0xffefcf),
               )
             }
           }
 
-          function emitShapeStar(vx: number, vy: number, tint: number) {
+          if (kind === 2) {
+            // Bright inner curl for the rose center.
+            const spiralCount = Math.max(24, Math.floor(count * 0.42))
+            for (let i = 0; i < spiralCount; i++) {
+              const progress = i / Math.max(1, spiralCount - 1)
+              const angle = progress * Math.PI * 5
+              const radius = 0.035 + progress * 0.36
+              emitShapeStar(
+                Math.cos(angle) * radius * speed,
+                Math.sin(angle) * radius * speed,
+                i % 4 === 0 ? 0xffc9d8 : 0xff6688,
+              )
+            }
+          }
+                    function emitShapeStar(vx: number, vy: number, tint: number) {
             addStar(
               x, y, vx, vy,
               tint,
