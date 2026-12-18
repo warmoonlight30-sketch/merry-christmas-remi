@@ -26,7 +26,11 @@ export default function FlowerGarden() {
   return <>
     <button className="flower-garden-launch" onClick={open} type="button"
       aria-haspopup="dialog" lang="ja">
-      <span aria-hidden="true">✿</span> 花束をひらく
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path d="M12 13.5c-2.3-1.8-5.9-2.1-5.9-5.1 0-1.6 1.2-2.8 2.8-2.8 1.4 0 2.4.8 3.1 2.2.7-1.4 1.7-2.2 3.1-2.2 1.6 0 2.8 1.2 2.8 2.8 0 3-3.6 3.3-5.9 5.1Z" />
+        <path d="M12 13.5v7m0-4.5c-1.6-1.7-3-2-4.7-1.7m4.7 1.7c1.5-1.7 3-2 4.7-1.7" />
+      </svg>
+      <span>花束をひらく</span>
     </button>
     <dialog ref={dialog} className="flower-garden-dialog" aria-labelledby={titleId}
       onClose={() => setVisible(false)}>

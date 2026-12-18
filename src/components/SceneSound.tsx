@@ -69,7 +69,11 @@ export default function SceneSound() {
       lang="ja"
       title={failed ? '音声を開始できませんでした。もう一度お試しください。' : undefined}
     >
-      <span aria-hidden="true">{enabled ? '♫' : '♪'}</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+        <path d="M9 18V5l11-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="17" cy="16" r="3" />
+      </svg>
       {busy ? '準備中…' : enabled ? '音楽をオフ' : '音楽をオン'}
     </button>
   )

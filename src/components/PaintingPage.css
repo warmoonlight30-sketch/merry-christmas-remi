@@ -1,0 +1,347 @@
+.painting-page {
+  --ink: #172522;
+  --evergreen: #223831;
+  --gold: #c5a975;
+  --petal: #e5b5bd;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden auto;
+  isolation: isolate;
+  color: #eee8d8;
+  background: var(--ink);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+}
+
+.painting-page::before,
+.painting-page::after {
+  display: none;
+}
+
+.painting-page::before { top: -130px; right: 11%; box-shadow: 0 0 0 14px #c5a97508, 0 0 0 28px #c5a97505; }
+.painting-page::after { bottom: -150px; left: 8%; box-shadow: 0 0 0 14px #c5a97508, 0 0 0 28px #c5a97505; }
+
+.painting-petals { position: fixed; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; perspective: 900px; }
+.painting-petal {
+  position: absolute; top: var(--petal-top); left: var(--petal-left);
+  display: block; width: var(--petal-size); height: auto; opacity: 0;
+  animation: sakura-sweep var(--petal-duration) linear var(--petal-delay) both;
+  will-change: transform, opacity;
+}
+.painting-petal img {
+  display: block; width: 100%; height: auto; object-fit: contain;
+  filter: blur(var(--petal-blur)); transform-origin: 45% 55%;
+  animation: sakura-tumble var(--petal-flutter) linear var(--petal-phase) infinite;
+  will-change: transform;
+}
+@keyframes sakura-sweep {
+  0% { opacity: 0; transform: translate3d(0,0,0); }
+  7% { opacity: var(--petal-opacity); }
+  25% { transform: translate3d(25vw,calc(12vh + var(--petal-drift)),0); }
+  50% { opacity: var(--petal-opacity); transform: translate3d(54vw,calc(35vh + var(--petal-drift)),0); }
+  75% { opacity: calc(var(--petal-opacity) - .12); transform: translate3d(83vw,calc(63vh + var(--petal-drift)),0); }
+  100% { opacity: 0; transform: translate3d(118vw,102vh,0); }
+}
+@keyframes sakura-tumble {
+  0% { transform: rotateZ(var(--petal-rotate)) rotateY(0deg) rotateX(15deg); }
+  25% { transform: rotateZ(calc(var(--petal-rotate) + 30deg)) rotateY(90deg) rotateX(35deg); }
+  50% { transform: rotateZ(calc(var(--petal-rotate) + 65deg)) rotateY(180deg) rotateX(15deg); }
+  75% { transform: rotateZ(calc(var(--petal-rotate) + 30deg)) rotateY(270deg) rotateX(-20deg); }
+  100% { transform: rotateZ(var(--petal-rotate)) rotateY(360deg) rotateX(15deg); }
+}
+.painting-header {
+  position: relative;
+  z-index: 6;
+  width: min(1420px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 0 0;
+}
+
+.painting-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  color: #d8d0bd;
+  font: 11px/1.4 "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.painting-back span { color: var(--gold); font-size: 15px; }
+.painting-back:hover { color: #fff8e9; }
+.painting-back:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+.painting-exhibition {
+  position: relative;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, .78fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 94px);
+  width: min(1420px, calc(100% - 112px));
+  min-height: calc(100svh - 58px);
+  margin: 0 auto;
+  padding: 22px 0 max(28px, env(safe-area-inset-bottom));
+}
+
+.painting-art-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 10px;
+  background: linear-gradient(135deg, #746342, #c2a974 32%, #776747 65%, #d2bc8a);
+  box-shadow: 0 18px 48px #050b09a0, 0 0 0 1px #e3ce9b5c;
+}
+
+.painting-mat {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: clamp(10px, 1.45vw, 20px);
+  border: 1px solid #a994697a;
+  background-color: #f4eddf;
+  background-image: repeating-linear-gradient(0deg, #806d4b08 0, #806d4b08 1px, transparent 1px, transparent 4px);
+  box-shadow: inset 0 0 0 3px #fff9, 0 2px 7px #1017144a;
+}
+
+.painting-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: min(74svh, 760px);
+  object-fit: contain;
+  box-shadow: 0 2px 14px #342d201e;
+}
+
+.painting-art-wrap.is-revealing {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0, 0, 0, .28) 47%, #000 58%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 34%, rgba(0, 0, 0, .28) 47%, #000 58%, #000 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  animation: painting-wash-in 1.15s cubic-bezier(.24,.72,.24,1) both;
+}
+
+@keyframes painting-wash-in {
+  from { -webkit-mask-position: 0 0; mask-position: 0 0; }
+  to { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+
+.painting-page.is-entering .painting-header {
+  visibility: hidden;
+  animation: painting-header-in .24s ease-out 1.55s both;
+}
+
+@keyframes painting-header-in {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+.painting-page.is-entering .painting-dedication-kicker,
+.painting-page.is-entering .painting-dedication h1,
+.painting-page.is-entering .painting-recipient,
+.painting-page.is-entering .painting-ornament,
+.painting-page.is-entering .painting-message-line,
+.painting-page.is-entering .painting-signoff {
+  opacity: 0;
+  animation: dedication-line-in .32s ease-out both;
+}
+
+.painting-page.is-entering .painting-dedication-kicker { animation-delay: .38s; }
+.painting-page.is-entering .painting-dedication h1 { animation-delay: .48s; }
+.painting-page.is-entering .painting-recipient { animation-delay: .82s; }
+.painting-page.is-entering .painting-ornament { animation-delay: .88s; }
+.painting-page.is-entering .painting-message-line {
+  display: block;
+  animation-delay: calc(.94s + var(--line-index) * .08s);
+}
+.painting-page.is-entering .painting-signoff { animation-delay: 1.51s; }
+
+@keyframes dedication-line-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.painting-seal {
+  position: absolute;
+  z-index: 2;
+  right: clamp(18px, 2.5vw, 34px);
+  bottom: clamp(18px, 2.5vw, 34px);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  aspect-ratio: 1;
+  border: 1px solid #a7615c99;
+  color: #a7615c;
+  background: #f4ead7e8;
+  font-size: 19px;
+  line-height: 1;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.painting-dedication {
+  position: relative;
+  z-index: 5;
+  max-width: 455px;
+  padding: 20px 0 22px 25px;
+  text-shadow: 0 2px 20px #050c0b75;
+}
+
+.painting-dedication::before {
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 1px;
+  background: linear-gradient(transparent, #c5a9759c 18%, #c5a9759c 82%, transparent);
+  content: "";
+}
+
+.painting-dedication-kicker { margin: 0 0 15px; color: #dbc89e; font-size: 12px; letter-spacing: .24em; }
+.painting-dedication h1 { margin: 0; color: #f3ead5; font-size: clamp(27px, 2.5vw, 38px); font-weight: 500; line-height: 1.55; letter-spacing: .075em; }
+.painting-recipient { margin: 19px 0 0; color: #d7ceb8; font-size: 15px; letter-spacing: .12em; }
+.painting-ornament { display: block; margin: 24px 0 21px; color: var(--gold); font-family: Georgia, serif; font-size: 13px; letter-spacing: .13em; }
+.painting-message { margin: 0; color: #e4dece; font-size: clamp(15px, 1.2vw, 17px); line-height: 2.25; letter-spacing: .045em; }
+.painting-message-line { display: block; }
+.painting-signoff { margin: 25px 0 0; color: #dfc998; font-size: 14px; letter-spacing: .11em; }
+
+.painting-closing {
+  display: flex;
+  width: 100%;
+  min-height: 132px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin: 28px 0 0;
+  padding: 30px clamp(36px, 6vw, 116px) max(30px, env(safe-area-inset-bottom));
+  border-top: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+.painting-closing > p { margin: 0; color: #968a78; font-size: 12px; letter-spacing: .13em; }
+.painting-closing-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.painting-replay,
+.painting-home-action {
+  display: inline-flex;
+  min-width: 142px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px;
+  border: 1px solid #d7c9b3;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.painting-replay { color: #8d806d; background: transparent; cursor: pointer; }
+.painting-home-action { border-color: #596650; color: #f6f0e7; background: #596650; }
+.painting-replay:hover,
+.painting-home-action:hover { transform: translateY(-1px); }
+.painting-replay:hover { border-color: #aa987a; background: #e9e1d6; }
+.painting-home-action:hover { border-color: #68765e; background: #68765e; }
+.painting-replay:focus-visible,
+.painting-home-action:focus-visible { outline: 2px solid #596650; outline-offset: 3px; }
+.painting-page.is-entering .painting-closing { animation: dedication-line-in .32s ease-out 1.82s both; }
+
+@media (min-width: 901px) {
+  .painting-page {
+    display: grid;
+    height: 100svh;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .painting-header { padding-top: max(12px, env(safe-area-inset-top)); }
+  .painting-exhibition {
+    min-height: 0;
+    padding: 12px 0;
+    gap: clamp(32px, 5vw, 74px);
+  }
+  .painting-art { height: min(56svh, calc(100svh - 300px), 650px); }
+  .painting-closing {
+    min-height: 96px;
+    margin: 0;
+    padding-top: 18px;
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .painting-closing > p { font-size: 11px; }
+}
+
+@media (max-width: 900px) and (min-width: 601px) {
+  .painting-header { width: calc(100% - 56px); }
+  .painting-exhibition { grid-template-columns: minmax(0, 1.25fr) minmax(260px, .8fr); gap: 34px; width: calc(100% - 72px); }
+  .painting-art-wrap { padding: 8px; }
+  .painting-art { height: min(67svh, 620px); }
+  .painting-dedication { padding-left: 18px; }
+  .painting-dedication h1 { font-size: clamp(24px, 3vw, 32px); }
+  .painting-message { font-size: 14px; line-height: 2.05; }
+  .painting-closing { min-height: 0; justify-content: center; flex-direction: column; gap: 14px; margin-top: 22px; padding: 24px 24px 30px; text-align: center; }
+  .painting-closing-actions { justify-content: center; }
+  .painting-closing > p { color: #d7ceb8; }
+  .painting-replay { border-color: #c5a97566; color: #e5dbc6; background: #eee8d80b; }
+  .painting-home-action { border-color: #9caf8b; color: #18231e; background: #a9b69a; }
+  .painting-replay:focus-visible, .painting-home-action:focus-visible { outline-color: #e8d5a7; }
+}
+
+@media (max-width: 600px) {
+  .painting-page { min-height: 100svh; overflow: hidden auto; }
+  .painting-header { width: calc(100% - 36px); padding-top: max(8px, env(safe-area-inset-top)); }
+  .painting-back { min-height: 34px; font-size: 10px; }
+  .painting-exhibition { grid-template-columns: minmax(0, 1fr); gap: 25px; width: calc(100% - 36px); min-height: 0; padding: 8px 0 max(24px, env(safe-area-inset-bottom)); }
+  .painting-art-wrap { padding: 7px; }
+  .painting-mat { padding: 8px; }
+  .painting-art { width: 100%; height: auto; max-height: 62svh; aspect-ratio: 1 / 1; }
+  .painting-petal { max-width: 50px; }
+  .painting-petal:nth-child(n + 23) { display: none; }
+  .painting-seal { right: 14px; bottom: 14px; width: 30px; font-size: 16px; }
+  .painting-dedication { max-width: none; padding: 2px 3px 5px 16px; }
+  .painting-dedication::before { top: 0; bottom: 0; }
+  .painting-dedication-kicker { margin-bottom: 8px; font-size: 10px; }
+  .painting-dedication h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.5; }
+  .painting-recipient { margin-top: 12px; font-size: 14px; }
+  .painting-ornament { margin: 16px 0 12px; }
+  .painting-message { font-size: 14px; line-height: 2; letter-spacing: .025em; }
+  .painting-signoff { margin-top: 17px; font-size: 13px; }
+  .painting-closing { min-height: 0; align-items: stretch; flex-direction: column; gap: 14px; width: 100%; margin: 4px 0 0; padding: 22px 18px max(24px, env(safe-area-inset-bottom)); text-align: center; }
+  .painting-closing > p { margin: 0; font-size: 11px; }
+  .painting-closing-actions { gap: 9px; }
+  .painting-replay, .painting-home-action { min-width: 0; min-height: 46px; flex: 1; padding: 0 12px; font-size: 11px; }
+  .painting-replay { border-color: #c5a97566; color: #e5dbc6; background: #eee8d80b; }
+  .painting-home-action { border-color: #9caf8b; color: #18231e; background: #a9b69a; }
+  .painting-replay:focus-visible, .painting-home-action:focus-visible { outline-color: #e8d5a7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .painting-petals { display: none; }
+  .painting-petal, .painting-petal img, .painting-art-wrap.is-revealing,
+  .painting-page.is-entering .painting-header,
+  .painting-page.is-entering .painting-dedication-kicker,
+  .painting-page.is-entering .painting-dedication h1,
+  .painting-page.is-entering .painting-recipient,
+  .painting-page.is-entering .painting-ornament,
+  .painting-page.is-entering .painting-message-line,
+  .painting-page.is-entering .painting-signoff { animation: none; }
+  .painting-page.is-entering .painting-closing { animation: none; }
+  .painting-page.is-entering .painting-art-wrap.is-revealing { -webkit-mask-image: none; mask-image: none; }
+  .painting-page.is-entering .painting-header { visibility: visible; opacity: 1; }
+  .painting-page.is-entering .painting-dedication-kicker,
+  .painting-page.is-entering .painting-dedication h1,
+  .painting-page.is-entering .painting-recipient,
+  .painting-page.is-entering .painting-ornament,
+  .painting-page.is-entering .painting-message-line,
+  .painting-page.is-entering .painting-signoff { opacity: 1; transform: none; }
+  .painting-back { transition: none; }
+}

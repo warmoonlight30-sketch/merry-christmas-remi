@@ -1,5 +1,3 @@
-.flower-garden-launch{position:absolute;top:max(70px,calc(env(safe-area-inset-top) + 54px));right:max(16px,env(safe-area-inset-right));z-index:8;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #b5c6a747;border-radius:30px;background:#101e23ed;color:#e2e8c9;font:11px "Yu Gothic",sans-serif;cursor:pointer}
-.flower-garden-launch>span{color:#e8b8c7;font-size:17px}
 .flower-garden-dialog{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#f3eee6;color:#455141;color-scheme:light}
 .flower-garden-dialog::backdrop{background:#eee7dd}
 .flower-garden-dialog *{box-sizing:border-box}
@@ -32,10 +30,10 @@
 .fg-footer button:disabled{opacity:.4;cursor:wait}
 .fg-status{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:24px;color:#8e806b;text-align:center;font-size:11px;line-height:2.2;letter-spacing:.1em}
 .fg-status button{margin-top:12px}
-.flower-garden-dialog button:focus-visible,.flower-garden-launch:focus-visible{outline:2px solid #b68b99;outline-offset:4px}
+.flower-garden-dialog button:focus-visible{outline:2px solid #b68b99;outline-offset:4px}
 @keyframes fg-photo-appear{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 @keyframes fg-bouquet-float{0%,100%{transform:translateY(0) rotate(-.7deg)}50%{transform:translateY(-8px) rotate(.7deg)}}
-@media(hover:hover){.fg-header button:hover,.fg-footer button:hover,.fg-status button:hover{border-color:#9a855e;background:#e8dfcf}.fg-footer button.fg-back:hover{background:#44543e;border-color:#44543e}.flower-garden-launch:hover{background:#273b32}}
+@media(hover:hover){.fg-header button:hover,.fg-footer button:hover,.fg-status button:hover{border-color:#9a855e;background:#e8dfcf}.fg-footer button.fg-back:hover{background:#44543e;border-color:#44543e}}
 @media(max-aspect-ratio:21/20){.fg-header{top:max(21px,env(safe-area-inset-top));left:7%;right:7%}.fg-wordmark{font-size:13px;gap:12px}.fg-wordmark small{font-size:7px;padding-left:12px}.fg-content{inset:96px 6% 120px;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:18px}.fg-message{padding:0 4%;text-align:center}.fg-eyebrow{font-size:7px;letter-spacing:.17em}.fg-message h2{margin:12px 0 13px;font-size:25px;line-height:1.6;letter-spacing:.08em}.fg-message h2{white-space:normal}.fg-rule{width:28px;margin:0 auto}.fg-message p{margin:14px 0 0;font-size:10px;line-height:2.1}.fg-signature{display:none}.fg-photo-reveal{max-width:min(600px,calc(100dvh - 420px));width:100%}.fg-real-bouquet{box-shadow:none;filter:drop-shadow(0 11px 12px #79634326)}.fg-footer{left:7%;right:7%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px));flex-direction:column;gap:15px}.fg-footer>span{font-size:8px;letter-spacing:.12em}.fg-footer button{font-size:9px;padding:11px 18px}}
 @media(max-width:380px) and (max-aspect-ratio:21/20){.fg-message h2{font-size:22px}.fg-message p{font-size:9px;letter-spacing:0}}
 @media(max-height:550px) and (min-aspect-ratio:21/20){.fg-header{top:14px}.fg-content{inset:67px 6% 70px;gap:4vw}.fg-message h2{font-size:27px;margin:10px 0 12px}.fg-message p{font-size:9px;line-height:2.3;margin:12px 0}.fg-eyebrow{font-size:7px}.fg-signature{font-size:23px}.fg-photo-reveal{max-width:calc(100dvh - 150px)}.fg-footer{bottom:15px}.fg-footer>span{font-size:8px}}

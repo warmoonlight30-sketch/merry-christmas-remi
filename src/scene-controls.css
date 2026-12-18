@@ -1,160 +1,134 @@
+.scene-control-group {
+  position: fixed;
+  z-index: 12;
+  top: max(16px, calc(env(safe-area-inset-top) + 12px));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 132px;
+  max-width: calc(100vw - 24px);
+}
 
-/* haku-premium-controls:start */
-button[data-scene-control="music"],
-button.flower-garden-launch {
-  --scene-control-top: max(16px, calc(env(safe-area-inset-top) + 12px));
-  position: fixed !important;
-  right: max(16px, env(safe-area-inset-right)) !important;
-  left: auto !important;
-  bottom: auto !important;
-  z-index: 12 !important;
+.scene-control-group > .painting-link,
+.scene-control-group > button[data-scene-control="music"],
+.scene-control-group > button.flower-garden-launch {
+  position: static !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex: 0 0 132px !important;
   box-sizing: border-box !important;
-  display: inline-grid !important;
-  grid-template-columns: 18px minmax(0, 1fr) !important;
-  justify-items: center !important;
   align-items: center !important;
-  justify-content: center !important;
-  gap: 9px !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
   width: 132px !important;
-  min-width: 132px !important;
-  max-width: 132px !important;
-  height: 44px !important;
-  min-height: 44px !important;
-  max-height: 44px !important;
+  min-width: min(132px, calc(100vw - 24px)) !important;
+  max-width: min(132px, calc(100vw - 24px)) !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
   margin: 0 !important;
-  padding: 0 14px !important;
-  border: 1px solid rgba(209, 186, 139, .34) !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(221, 195, 145, .62) !important;
   border-radius: 999px !important;
-  background: linear-gradient(118deg, rgba(227, 198, 145, .07), transparent 58%),
-    linear-gradient(180deg, #14232f, #0b151f) !important;
-  color: #eee2c7 !important;
-  box-shadow: inset 0 1px 0 rgba(255, 242, 210, .08),
-    0 6px 18px rgba(0, 0, 0, .22) !important;
+  background: linear-gradient(112deg, rgba(215, 187, 130, .12), transparent 55%), linear-gradient(180deg, #1b2938, #0a1422) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 246, 225, .16), inset 0 0 0 1px rgba(255, 255, 255, .035), 0 4px 12px rgba(0, 0, 0, .34) !important;
+  color: #f4ead5 !important;
   font: 500 11px/1 "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif !important;
-  letter-spacing: .035em !important;
-  text-align: center !important;
+  letter-spacing: .04em !important;
+  text-align: left !important;
   text-decoration: none !important;
   white-space: nowrap !important;
   cursor: pointer !important;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+  transition: background .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
 }
-button[data-scene-control="music"] {
-  top: var(--scene-control-top) !important;
+
+.scene-control-group > .painting-link svg,
+.scene-control-group > button[data-scene-control="music"] svg,
+.scene-control-group > button.flower-garden-launch svg {
+  display: block !important;
+  flex: 0 0 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  fill: none !important;
+  stroke: #e0c58c !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  stroke-width: 1.65 !important;
 }
-button.flower-garden-launch {
-  top: calc(var(--scene-control-top) + 54px) !important;
-}
-button[data-scene-control="music"] svg,
-button.flower-garden-launch svg {
-  width: 17px !important;
-  height: 17px !important;
-  flex: 0 0 17px !important;
-}
-button[data-scene-control="music"] > span[aria-hidden="true"],
-button.flower-garden-launch > span[aria-hidden="true"] {
-  display: grid !important;
-  place-items: center !important;
-  width: 18px !important;
-  height: 18px !important;
-  flex: 0 0 18px !important;
-  font-size: 17px !important;
+
+.scene-control-group > .painting-link span,
+.scene-control-group > button.flower-garden-launch span {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  color: inherit !important;
+  font: inherit !important;
   line-height: 1 !important;
+  text-align: left !important;
 }
-button[data-scene-control="music"] > span[aria-hidden="true"] {
-  color: #e0c58c !important;
+
+.scene-control-group > button[data-scene-control="music"][aria-pressed="true"] {
+  border-color: rgba(233, 208, 160, .78) !important;
+  background: linear-gradient(112deg, rgba(215, 187, 130, .16), transparent 55%), linear-gradient(180deg, #202f3d, #0d1826) !important;
 }
-button.flower-garden-launch > span[aria-hidden="true"] {
-  color: #dfb3be !important;
+
+.scene-control-group > button.flower-garden-launch svg {
+  stroke: #dfb3be !important;
 }
-button[data-scene-control="music"][aria-pressed="true"] {
-  border-color: rgba(218, 193, 139, .66) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 242, 210, .09),
-    0 0 15px rgba(211, 177, 106, .07), 0 6px 18px rgba(0, 0, 0, .22) !important;
-}
+
 @media (hover: hover) {
-  button[data-scene-control="music"]:hover,
-  button.flower-garden-launch:hover {
-    border-color: rgba(229, 204, 156, .76) !important;
-    background: linear-gradient(118deg, rgba(237, 208, 152, .10), transparent 60%),
-      linear-gradient(180deg, #1b2d3b, #101d28) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 242, 210, .12),
-      0 7px 22px rgba(0, 0, 0, .28) !important;
-    transform: translateY(-1px);
+  .scene-control-group > .painting-link:hover,
+  .scene-control-group > button[data-scene-control="music"]:hover,
+  .scene-control-group > button.flower-garden-launch:hover {
+    transform: translateY(-1px) !important;
+    border-color: rgba(245, 222, 178, .92) !important;
+    background: linear-gradient(112deg, rgba(225, 200, 150, .17), transparent 58%), linear-gradient(180deg, #263647, #111e2d) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 248, 231, .2), 0 0 0 1px rgba(221, 195, 145, .12), 0 6px 14px rgba(0, 0, 0, .38) !important;
   }
 }
-button[data-scene-control="music"]:active,
-button.flower-garden-launch:active {
-  transform: translateY(0) scale(.985);
+
+.scene-control-group > .painting-link:focus-visible,
+.scene-control-group > button[data-scene-control="music"]:focus-visible,
+.scene-control-group > button.flower-garden-launch:focus-visible {
+  outline: 2px solid #f0d59b !important;
+  outline-offset: 3px !important;
 }
-button[data-scene-control="music"]:focus-visible,
-button.flower-garden-launch:focus-visible {
-  outline: 2px solid #d9c08d !important;
-  outline-offset: 4px !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  button[data-scene-control="music"], button.flower-garden-launch {
-    transition: none !important;
-  }
-  button[data-scene-control="music"]:hover, button.flower-garden-launch:hover,
-  button[data-scene-control="music"]:active, button.flower-garden-launch:active {
-    transform: none;
-  }
-}
-button[data-scene-control="music"]:disabled,
-button.flower-garden-launch:disabled {
-  opacity: .55 !important;
+
+.scene-control-group > button[data-scene-control="music"]:disabled,
+.scene-control-group > button.flower-garden-launch:disabled {
+  opacity: .62 !important;
   cursor: wait !important;
 }
-/* haku-premium-controls:end */
-/* MATCH ALL THREE SCENE CONTROLS */
-button[data-scene-control="music"],
-button.flower-garden-launch,
-button.remi-gallery-launch{
-  --scene-control-top:max(16px,calc(env(safe-area-inset-top) + 12px));
-  position:fixed!important;
-  right:max(16px,env(safe-area-inset-right))!important;
-  left:auto!important;
-  bottom:auto!important;
-  z-index:12!important;
-  box-sizing:border-box!important;
-  display:inline-grid!important;
-  grid-template-columns:18px minmax(0,1fr)!important;
-  justify-items:center!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:9px!important;
-  width:132px!important;
-  min-width:132px!important;
-  max-width:132px!important;
-  height:44px!important;
-  min-height:44px!important;
-  max-height:44px!important;
-  margin:0!important;
-  padding:0 14px!important;
-  border:1px solid rgba(209,186,139,.38)!important;
-  border-radius:999px!important;
-  background:linear-gradient(118deg,rgba(227,198,145,.08),transparent 58%),linear-gradient(180deg,#14232f,#0b151f)!important;
-  color:#eee2c7!important;
-  box-shadow:inset 0 1px 0 rgba(255,242,210,.09),0 6px 18px rgba(0,0,0,.24)!important;
-  font:500 11px/1 "Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif!important;
-  letter-spacing:.035em!important;
-  text-align:center!important;
-  text-decoration:none!important;
-  white-space:nowrap!important;
+
+@media (max-width: 560px) {
+  .scene-control-group {
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    width: 132px;
+    max-width: calc(100vw - 20px);
+    gap: 7px;
+  }
+
+  .scene-control-group > .painting-link,
+  .scene-control-group > button[data-scene-control="music"],
+  .scene-control-group > button.flower-garden-launch {
+    flex-basis: 132px !important;
+    width: 132px !important;
+    min-width: min(132px, calc(100vw - 20px)) !important;
+    max-width: min(132px, calc(100vw - 20px)) !important;
+    padding-inline: 12px !important;
+  }
 }
-button[data-scene-control="music"]{top:var(--scene-control-top)!important}
-button.flower-garden-launch{top:calc(var(--scene-control-top) + 54px)!important}
-button.remi-gallery-launch{top:calc(var(--scene-control-top) + 108px)!important}
-button[data-scene-control="music"] svg,
-button.flower-garden-launch svg,
-button.remi-gallery-launch svg{width:17px!important;height:17px!important;flex:0 0 17px!important}
-button[data-scene-control="music"]>span[aria-hidden="true"],
-button.flower-garden-launch>span[aria-hidden="true"],
-button.remi-gallery-launch>.remi-gallery-mark{display:grid!important;place-items:center!important;width:18px!important;height:18px!important;flex:0 0 18px!important;font-size:17px!important;line-height:1!important}
-button.remi-gallery-launch .remi-gallery-album-icon{width:17px!important;height:17px!important;color:#e0c58c!important}
-button.remi-gallery-launch .remi-gallery-count{display:none!important}
-@media(max-width:560px){
-  button[data-scene-control="music"],button.flower-garden-launch,button.remi-gallery-launch{right:max(12px,env(safe-area-inset-right))!important;width:132px!important;min-width:132px!important;max-width:132px!important;height:44px!important;min-height:44px!important;max-height:44px!important}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-control-group > .painting-link,
+  .scene-control-group > button[data-scene-control="music"],
+  .scene-control-group > button.flower-garden-launch {
+    transition: none !important;
+  }
 }
