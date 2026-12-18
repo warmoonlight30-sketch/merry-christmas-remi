@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/remi-painting/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
